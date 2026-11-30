@@ -1,0 +1,475 @@
+{
+  "sdk": {
+    "sent": 4,
+    "stored": 4,
+    "searches": {
+      "annotation[order_id]": {
+        "expr": "annotation[order_id] = \"sdk-200\"",
+        "expected": [
+          200
+        ],
+        "found": [
+          200
+        ],
+        "result": "as expected"
+      },
+      "annotation[shop.order_id]": {
+        "expr": "annotation[shop.order_id] = \"sdk-200\"",
+        "expected": [
+          200
+        ],
+        "found": [],
+        "result": "DIFFERENT"
+      },
+      "annotation[shop_order_id]": {
+        "expr": "annotation[shop_order_id] = \"sdk-200\"",
+        "expected": [
+          200
+        ],
+        "found": [],
+        "result": "DIFFERENT"
+      },
+      "user": {
+        "expr": "user = \"user-sdk-200\"",
+        "expected": [
+          200
+        ],
+        "found": [
+          200
+        ],
+        "result": "as expected"
+      },
+      "service": {
+        "expr": "service(\"shop-sdk\")",
+        "expected": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "found": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "result": "as expected"
+      },
+      "error = true": {
+        "expr": "error = true",
+        "expected": [
+          404,
+          429
+        ],
+        "found": [
+          404
+        ],
+        "result": "DIFFERENT"
+      },
+      "throttle = true": {
+        "expr": "throttle = true",
+        "expected": [
+          429
+        ],
+        "found": [
+          429
+        ],
+        "result": "as expected"
+      },
+      "fault = true": {
+        "expr": "fault = true",
+        "expected": [
+          500
+        ],
+        "found": [
+          500
+        ],
+        "result": "as expected"
+      },
+      "wrong value (control)": {
+        "expr": "annotation[order_id] = \"nothing-has-this\"",
+        "expected": [],
+        "found": [],
+        "result": "as expected"
+      }
+    }
+  },
+  "default": {
+    "sent": 4,
+    "stored": 4,
+    "searches": {
+      "annotation[order_id]": {
+        "expr": "annotation[order_id] = \"default-200\"",
+        "expected": [
+          200
+        ],
+        "found": [],
+        "result": "DIFFERENT"
+      },
+      "annotation[shop.order_id]": {
+        "expr": "annotation[shop.order_id] = \"default-200\"",
+        "expected": [
+          200
+        ],
+        "found": [],
+        "result": "DIFFERENT"
+      },
+      "annotation[shop_order_id]": {
+        "expr": "annotation[shop_order_id] = \"default-200\"",
+        "expected": [
+          200
+        ],
+        "found": [],
+        "result": "DIFFERENT"
+      },
+      "user": {
+        "expr": "user = \"user-default-200\"",
+        "expected": [
+          200
+        ],
+        "found": [],
+        "result": "DIFFERENT"
+      },
+      "service": {
+        "expr": "service(\"shop-default\")",
+        "expected": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "found": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "result": "as expected"
+      },
+      "error = true": {
+        "expr": "error = true",
+        "expected": [
+          404,
+          429
+        ],
+        "found": [
+          404
+        ],
+        "result": "DIFFERENT"
+      },
+      "throttle = true": {
+        "expr": "throttle = true",
+        "expected": [
+          429
+        ],
+        "found": [
+          429
+        ],
+        "result": "as expected"
+      },
+      "fault = true": {
+        "expr": "fault = true",
+        "expected": [
+          500
+        ],
+        "found": [
+          500
+        ],
+        "result": "as expected"
+      },
+      "wrong value (control)": {
+        "expr": "annotation[order_id] = \"nothing-has-this\"",
+        "expected": [],
+        "found": [],
+        "result": "as expected"
+      }
+    }
+  },
+  "indexed": {
+    "sent": 4,
+    "stored": 4,
+    "searches": {
+      "annotation[order_id]": {
+        "expr": "annotation[order_id] = \"indexed-200\"",
+        "expected": [
+          200
+        ],
+        "found": [
+          200
+        ],
+        "result": "as expected"
+      },
+      "annotation[shop.order_id]": {
+        "expr": "annotation[shop.order_id] = \"indexed-200\"",
+        "expected": [
+          200
+        ],
+        "found": [
+          200
+        ],
+        "result": "as expected"
+      },
+      "annotation[shop_order_id]": {
+        "expr": "annotation[shop_order_id] = \"indexed-200\"",
+        "expected": [
+          200
+        ],
+        "found": [],
+        "result": "DIFFERENT"
+      },
+      "user": {
+        "expr": "user = \"user-indexed-200\"",
+        "expected": [
+          200
+        ],
+        "found": [],
+        "result": "DIFFERENT"
+      },
+      "service": {
+        "expr": "service(\"shop-indexed\")",
+        "expected": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "found": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "result": "as expected"
+      },
+      "error = true": {
+        "expr": "error = true",
+        "expected": [
+          404,
+          429
+        ],
+        "found": [
+          404
+        ],
+        "result": "DIFFERENT"
+      },
+      "throttle = true": {
+        "expr": "throttle = true",
+        "expected": [
+          429
+        ],
+        "found": [
+          429
+        ],
+        "result": "as expected"
+      },
+      "fault = true": {
+        "expr": "fault = true",
+        "expected": [
+          500
+        ],
+        "found": [
+          500
+        ],
+        "result": "as expected"
+      },
+      "wrong value (control)": {
+        "expr": "annotation[order_id] = \"nothing-has-this\"",
+        "expected": [],
+        "found": [],
+        "result": "as expected"
+      }
+    }
+  },
+  "spanattr": {
+    "sent": 4,
+    "stored": 4,
+    "searches": {
+      "annotation[order_id]": {
+        "expr": "annotation[order_id] = \"spanattr-200\"",
+        "expected": [
+          200
+        ],
+        "found": [
+          200
+        ],
+        "result": "as expected"
+      },
+      "annotation[shop.order_id]": {
+        "expr": "annotation[shop.order_id] = \"spanattr-200\"",
+        "expected": [
+          200
+        ],
+        "found": [
+          200
+        ],
+        "result": "as expected"
+      },
+      "annotation[shop_order_id]": {
+        "expr": "annotation[shop_order_id] = \"spanattr-200\"",
+        "expected": [
+          200
+        ],
+        "found": [],
+        "result": "DIFFERENT"
+      },
+      "user": {
+        "expr": "user = \"user-spanattr-200\"",
+        "expected": [
+          200
+        ],
+        "found": [],
+        "result": "DIFFERENT"
+      },
+      "service": {
+        "expr": "service(\"shop-spanattr\")",
+        "expected": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "found": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "result": "as expected"
+      },
+      "error = true": {
+        "expr": "error = true",
+        "expected": [
+          404,
+          429
+        ],
+        "found": [
+          404
+        ],
+        "result": "DIFFERENT"
+      },
+      "throttle = true": {
+        "expr": "throttle = true",
+        "expected": [
+          429
+        ],
+        "found": [
+          429
+        ],
+        "result": "as expected"
+      },
+      "fault = true": {
+        "expr": "fault = true",
+        "expected": [
+          500
+        ],
+        "found": [
+          500
+        ],
+        "result": "as expected"
+      },
+      "wrong value (control)": {
+        "expr": "annotation[order_id] = \"nothing-has-this\"",
+        "expected": [],
+        "found": [],
+        "result": "as expected"
+      }
+    }
+  },
+  "enduser": {
+    "sent": 4,
+    "stored": 4,
+    "searches": {
+      "annotation[order_id]": {
+        "expr": "annotation[order_id] = \"enduser-200\"",
+        "expected": [
+          200
+        ],
+        "found": [
+          200
+        ],
+        "result": "as expected"
+      },
+      "annotation[shop.order_id]": {
+        "expr": "annotation[shop.order_id] = \"enduser-200\"",
+        "expected": [
+          200
+        ],
+        "found": [
+          200
+        ],
+        "result": "as expected"
+      },
+      "annotation[shop_order_id]": {
+        "expr": "annotation[shop_order_id] = \"enduser-200\"",
+        "expected": [
+          200
+        ],
+        "found": [],
+        "result": "DIFFERENT"
+      },
+      "user": {
+        "expr": "user = \"user-enduser-200\"",
+        "expected": [
+          200
+        ],
+        "found": [
+          200
+        ],
+        "result": "as expected"
+      },
+      "service": {
+        "expr": "service(\"shop-enduser\")",
+        "expected": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "found": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "result": "as expected"
+      },
+      "error = true": {
+        "expr": "error = true",
+        "expected": [
+          404,
+          429
+        ],
+        "found": [
+          404
+        ],
+        "result": "DIFFERENT"
+      },
+      "throttle = true": {
+        "expr": "throttle = true",
+        "expected": [
+          429
+        ],
+        "found": [
+          429
+        ],
+        "result": "as expected"
+      },
+      "fault = true": {
+        "expr": "fault = true",
+        "expected": [
+          500
+        ],
+        "found": [
+          500
+        ],
+        "result": "as expected"
+      },
+      "wrong value (control)": {
+        "expr": "annotation[order_id] = \"nothing-has-this\"",
+        "expected": [],
+        "found": [],
+        "result": "as expected"
+      }
+    }
+  }
+}

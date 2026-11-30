@@ -1,0 +1,15 @@
+ignoring annnotation with unsupported characters in key: 'shop.order_id'.
+ignoring annnotation with unsupported characters in key: 'shop.order_id'.
+ignoring annnotation with unsupported characters in key: 'shop.order_id'.
+ignoring annnotation with unsupported characters in key: 'shop.order_id'.
+traces stored: {'sdk': '4/4', 'default': '4/4', 'indexed': '4/4', 'spanattr': '4/4', 'enduser': '4/4'}
+search                      sdk              default          indexed          spanattr         enduser          
+annotation[order_id]        200              none             200              200              200              
+annotation[shop.order_id]   none             none             200              200              200              
+annotation[shop_order_id]   none             none             none             none             none             
+user                        200              none             none             none             200              
+service                     200,404,429,500  200,404,429,500  200,404,429,500  200,404,429,500  200,404,429,500  
+error = true                404              404              404              404              404              
+throttle = true             429              429              429              429              429              
+fault = true                500              500              500              500              500              
+wrong value (control)       none             none             none             none             none             
