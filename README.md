@@ -14,6 +14,16 @@ the emulator's. A small UDP receiver takes the place of the X-Ray daemon.
 
 Each `user.id` version left X-Ray's `user` field empty.
 
+## The comparison and the regression check
+
+- **`lab/compare.py` makes the comparison.** It saves what every search found in `report.json`, even if that isn't the result you'd want. It
+  also counts matches from other versions and from traces the script didn't send.
+- **`lab/regression.py` is the pass/fail check.** It has a list of expected results for each version. `compare.py` runs it at the end and
+  exits with 1 if a search finds too much or too little, a query is invalid, or an expected trace ID is missing.
+
+**The expected results come from AWS Emulator 1.0.826, so they aren't a check for real X-Ray.** For example, the emulator's `error = true`
+search leaves out the 429. Run the offline tests with `.venv/bin/python -m pytest -q tests`.
+
 ## Run it
 
 You need Linux arm64, Python 3.12, `jq`, AWS Emulator 1.0.826 and OpenTelemetry Collector contrib 0.166.0.
@@ -26,7 +36,8 @@ You need Linux arm64, Python 3.12, `jq`, AWS Emulator 1.0.826 and OpenTelemetry 
 4. `./show_segment.sh results/raw/my-run sdk default indexed enduser`
 
 `EMULATOR_ENV` is a file that sets `EMU_HOME`, `EMU_BIN`, `EMU_FILES`, `EMU_PORT`, `AWS_ENDPOINT_URL`, the Region and the emulator's
-credentials. `results/` has four runs of the same code.
+credentials. `results/v1-check-1` to `-3` and `results/v1-shot-1` are from the v1.0.0 code. `final-1` to `-3` and `shot-1` are from commit `756d70a`, before I
+added the regression check. Their `report.json` format is different, so `regression.py` can't read them. All eight runs give the same table.
 
 ## Cost and cleanup
 

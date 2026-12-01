@@ -6,7 +6,7 @@ out="$PWD/results/raw/${1:?run name}"; [ -e "$out" ] && { echo "run exists"; exi
 source "${EMULATOR_ENV:?}"
 ss -ltn | grep -q "127.0.0.1:$EMU_PORT " && { echo "emulator port in use"; exit 2; }
 mkdir -p "$out"
-sha256sum run.sh lab/compare.py lab/*.yaml requirements.txt > "$out/code-hashes.txt"
+sha256sum run.sh lab/*.py lab/*.yaml requirements.txt > "$out/code-hashes.txt"
 { .venv/bin/python --version; .venv/bin/pip freeze; env -i HOME="$out" vendor/otelcol-0.166.0/otelcol-contrib --version; } > "$out/versions.txt"
 HOME="$EMU_HOME" "$EMU_BIN" >"$out/emulator.log" 2>&1 & pid=$!
 trap 'kill $pid 2>/dev/null; wait $pid 2>/dev/null || true' EXIT

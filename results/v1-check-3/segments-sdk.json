@@ -1,0 +1,130 @@
+[
+  {
+    "annotations": {
+      "order_id": "sdk-200"
+    },
+    "aws": {
+      "xray": {
+        "sdk": "X-Ray for Python",
+        "sdk_version": "2.16.0"
+      }
+    },
+    "end_time": 1796143263.7590137,
+    "http": {
+      "request": {
+        "method": "GET",
+        "url": "http://shop.test/order"
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    "id": "b02d7facf94a81a3",
+    "in_progress": false,
+    "name": "shop-sdk",
+    "service": {
+      "runtime": "CPython",
+      "runtime_version": "3.12.3"
+    },
+    "start_time": 1796143263.758683,
+    "trace_id": "1-6b0ef89f-8ca887d0eb99dc0dcf4577be",
+    "user": "user-sdk-200"
+  },
+  {
+    "annotations": {
+      "order_id": "sdk-404"
+    },
+    "aws": {
+      "xray": {
+        "sdk": "X-Ray for Python",
+        "sdk_version": "2.16.0"
+      }
+    },
+    "end_time": 1796143263.7592783,
+    "error": true,
+    "http": {
+      "request": {
+        "method": "GET",
+        "url": "http://shop.test/order"
+      },
+      "response": {
+        "status": 404
+      }
+    },
+    "id": "9eac09ff788e4421",
+    "in_progress": false,
+    "name": "shop-sdk",
+    "service": {
+      "runtime": "CPython",
+      "runtime_version": "3.12.3"
+    },
+    "start_time": 1796143263.7591908,
+    "trace_id": "1-6b0ef89f-e54ad8e119abe18b8a3229c1",
+    "user": "user-sdk-404"
+  },
+  {
+    "annotations": {
+      "order_id": "sdk-429"
+    },
+    "aws": {
+      "xray": {
+        "sdk": "X-Ray for Python",
+        "sdk_version": "2.16.0"
+      }
+    },
+    "end_time": 1796143263.7594066,
+    "error": true,
+    "http": {
+      "request": {
+        "method": "GET",
+        "url": "http://shop.test/order"
+      },
+      "response": {
+        "status": 429
+      }
+    },
+    "id": "51a29baffd237c91",
+    "in_progress": false,
+    "name": "shop-sdk",
+    "service": {
+      "runtime": "CPython",
+      "runtime_version": "3.12.3"
+    },
+    "start_time": 1796143263.7593443,
+    "throttle": true,
+    "trace_id": "1-6b0ef89f-5f67baddfad7dd625ec92ed8",
+    "user": "user-sdk-429"
+  },
+  {
+    "annotations": {
+      "order_id": "sdk-500"
+    },
+    "aws": {
+      "xray": {
+        "sdk": "X-Ray for Python",
+        "sdk_version": "2.16.0"
+      }
+    },
+    "end_time": 1796143263.7595215,
+    "fault": true,
+    "http": {
+      "request": {
+        "method": "GET",
+        "url": "http://shop.test/order"
+      },
+      "response": {
+        "status": 500
+      }
+    },
+    "id": "06c7a14835539962",
+    "in_progress": false,
+    "name": "shop-sdk",
+    "service": {
+      "runtime": "CPython",
+      "runtime_version": "3.12.3"
+    },
+    "start_time": 1796143263.7594602,
+    "trace_id": "1-6b0ef89f-c68199ae02f37ab6fa16f770",
+    "user": "user-sdk-500"
+  }
+]

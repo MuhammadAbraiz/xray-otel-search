@@ -1,5 +1,8 @@
 """EMULATOR ONLY. Send the same order through the X-Ray SDK and OpenTelemetry, then run the same searches.
 
+It saves what each search found in report.json, even when that isn't what you'd want. Then regression.py compares
+the report with the results I expect for each variant. If anything is different, the script exits with 1.
+
 Usage: python lab/compare.py OUTPUT_FOLDER
 """
 import json
@@ -13,6 +16,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import boto3
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from regression import verdict  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 COLLECTOR = ROOT / "vendor/otelcol-0.166.0/otelcol-contrib"
@@ -143,29 +149,28 @@ def search(xray, expr, start):
         return f"InvalidRequestException: {e.response['Error'].get('Message', '')}"
 
 
-def checks(xray, label, traces, start):
-    """Each search must return exactly the expected traces of this variant, and none of its others."""
-    mine = set(traces.values())
-    cases = {
-        "annotation[order_id]": (f'annotation[order_id] = "{label}-200"', {200}),
-        "annotation[shop.order_id]": (f'annotation[shop.order_id] = "{label}-200"', {200}),
-        "annotation[shop_order_id]": (f'annotation[shop_order_id] = "{label}-200"', {200}),
-        "user": (f'user = "user-{label}-200"', {200}),
-        "service": (f'service("shop-{label}")', set(STATUSES)),
-        "error = true": ("error = true", {404, 429}),
-        "throttle = true": ("throttle = true", {429}),
-        "fault = true": ("fault = true", {500}),
-        "wrong value (control)": ('annotation[order_id] = "nothing-has-this"', set()),
+def checks(xray, label, traces, others, start):
+    """Report what each search found: this variant's orders, other variants' traces and any trace this run didn't send."""
+    mine = {t: status for status, t in traces.items()}
+    exprs = {
+        "annotation[order_id]": f'annotation[order_id] = "{label}-200"',
+        "annotation[shop.order_id]": f'annotation[shop.order_id] = "{label}-200"',
+        "annotation[shop_order_id]": f'annotation[shop_order_id] = "{label}-200"',
+        "user": f'user = "user-{label}-200"',
+        "service": f'service("shop-{label}")',
+        "error = true": "error = true",
+        "throttle = true": "throttle = true",
+        "fault = true": "fault = true",
+        "wrong value (control)": 'annotation[order_id] = "nothing-has-this"',
     }
     rows = {}
-    for name, (expr, want) in cases.items():
+    for name, expr in exprs.items():
         got = search(xray, expr, start)
         if isinstance(got, str):
-            rows[name] = {"expr": expr, "result": got}
+            rows[name] = {"expr": expr, "error": got}
             continue
-        hit = {s for s, t in traces.items() if t in got & mine}
-        rows[name] = {"expr": expr, "expected": sorted(want), "found": sorted(hit),
-                      "result": "as expected" if hit == want else "DIFFERENT"}
+        rows[name] = {"expr": expr, "found": sorted(mine[t] for t in got if t in mine),
+                      "other_variants": len(got & others), "unknown": len(got - others - set(mine))}
     return rows
 
 
@@ -183,13 +188,15 @@ def main(out):
     for label, config, user_key, annotations in VARIANTS:
         sent[label] = send_otel(label, config, user_key, annotations, out)
     time.sleep(5)
-    report = {}
+    report, every_id = {}, {t for traces in sent.values() for t in traces.values()}
     for label, traces in sent.items():
         stored = xray.batch_get_traces(TraceIds=list(traces.values()))
         docs = [json.loads(s["Document"]) for t in stored["Traces"] for s in t["Segments"]]
         (out / f"segments-{label}.json").write_text(json.dumps(docs, indent=2, sort_keys=True) + "\n")
-        report[label] = {"sent": len(traces), "stored": len(stored["Traces"]),
-                         "searches": checks(xray, label, traces, start)}
+        stored_ids = {t["Id"] for t in stored["Traces"]}
+        missing = [status for status, t in traces.items() if t not in stored_ids]
+        report[label] = {"sent": len(traces), "stored": len(traces) - len(missing), "missing": missing,
+                         "searches": checks(xray, label, traces, every_id - set(traces.values()), start)}
     (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     print("traces stored:", {k: f"{v['stored']}/{v['sent']}" for k, v in report.items()})
     print(f"{'search':<28}" + "".join(f"{k:<17}" for k in report))
@@ -199,8 +206,7 @@ def main(out):
             r = v["searches"][name]
             cells.append("invalid" if "found" not in r else ",".join(map(str, r["found"])) or "none")
         print(f"{name:<28}" + "".join(f"{x:<17}" for x in cells))
-    if any(v["stored"] != v["sent"] for v in report.values()):
-        sys.exit("Some traces were never stored, so a missing search result proves nothing")
+    sys.exit(verdict(report))
 
 
 if __name__ == "__main__":

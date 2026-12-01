@@ -1,0 +1,380 @@
+{
+  "sdk": {
+    "sent": 4,
+    "stored": 4,
+    "missing": [],
+    "searches": {
+      "annotation[order_id]": {
+        "expr": "annotation[order_id] = \"sdk-200\"",
+        "found": [
+          200
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "annotation[shop.order_id]": {
+        "expr": "annotation[shop.order_id] = \"sdk-200\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "annotation[shop_order_id]": {
+        "expr": "annotation[shop_order_id] = \"sdk-200\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "user": {
+        "expr": "user = \"user-sdk-200\"",
+        "found": [
+          200
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "service": {
+        "expr": "service(\"shop-sdk\")",
+        "found": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "error = true": {
+        "expr": "error = true",
+        "found": [
+          404
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "throttle = true": {
+        "expr": "throttle = true",
+        "found": [
+          429
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "fault = true": {
+        "expr": "fault = true",
+        "found": [
+          500
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "wrong value (control)": {
+        "expr": "annotation[order_id] = \"nothing-has-this\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      }
+    }
+  },
+  "default": {
+    "sent": 4,
+    "stored": 4,
+    "missing": [],
+    "searches": {
+      "annotation[order_id]": {
+        "expr": "annotation[order_id] = \"default-200\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "annotation[shop.order_id]": {
+        "expr": "annotation[shop.order_id] = \"default-200\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "annotation[shop_order_id]": {
+        "expr": "annotation[shop_order_id] = \"default-200\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "user": {
+        "expr": "user = \"user-default-200\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "service": {
+        "expr": "service(\"shop-default\")",
+        "found": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "error = true": {
+        "expr": "error = true",
+        "found": [
+          404
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "throttle = true": {
+        "expr": "throttle = true",
+        "found": [
+          429
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "fault = true": {
+        "expr": "fault = true",
+        "found": [
+          500
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "wrong value (control)": {
+        "expr": "annotation[order_id] = \"nothing-has-this\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      }
+    }
+  },
+  "indexed": {
+    "sent": 4,
+    "stored": 4,
+    "missing": [],
+    "searches": {
+      "annotation[order_id]": {
+        "expr": "annotation[order_id] = \"indexed-200\"",
+        "found": [
+          200
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "annotation[shop.order_id]": {
+        "expr": "annotation[shop.order_id] = \"indexed-200\"",
+        "found": [
+          200
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "annotation[shop_order_id]": {
+        "expr": "annotation[shop_order_id] = \"indexed-200\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "user": {
+        "expr": "user = \"user-indexed-200\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "service": {
+        "expr": "service(\"shop-indexed\")",
+        "found": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "error = true": {
+        "expr": "error = true",
+        "found": [
+          404
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "throttle = true": {
+        "expr": "throttle = true",
+        "found": [
+          429
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "fault = true": {
+        "expr": "fault = true",
+        "found": [
+          500
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "wrong value (control)": {
+        "expr": "annotation[order_id] = \"nothing-has-this\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      }
+    }
+  },
+  "spanattr": {
+    "sent": 4,
+    "stored": 4,
+    "missing": [],
+    "searches": {
+      "annotation[order_id]": {
+        "expr": "annotation[order_id] = \"spanattr-200\"",
+        "found": [
+          200
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "annotation[shop.order_id]": {
+        "expr": "annotation[shop.order_id] = \"spanattr-200\"",
+        "found": [
+          200
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "annotation[shop_order_id]": {
+        "expr": "annotation[shop_order_id] = \"spanattr-200\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "user": {
+        "expr": "user = \"user-spanattr-200\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "service": {
+        "expr": "service(\"shop-spanattr\")",
+        "found": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "error = true": {
+        "expr": "error = true",
+        "found": [
+          404
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "throttle = true": {
+        "expr": "throttle = true",
+        "found": [
+          429
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "fault = true": {
+        "expr": "fault = true",
+        "found": [
+          500
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "wrong value (control)": {
+        "expr": "annotation[order_id] = \"nothing-has-this\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      }
+    }
+  },
+  "enduser": {
+    "sent": 4,
+    "stored": 4,
+    "missing": [],
+    "searches": {
+      "annotation[order_id]": {
+        "expr": "annotation[order_id] = \"enduser-200\"",
+        "found": [
+          200
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "annotation[shop.order_id]": {
+        "expr": "annotation[shop.order_id] = \"enduser-200\"",
+        "found": [
+          200
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "annotation[shop_order_id]": {
+        "expr": "annotation[shop_order_id] = \"enduser-200\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "user": {
+        "expr": "user = \"user-enduser-200\"",
+        "found": [
+          200
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "service": {
+        "expr": "service(\"shop-enduser\")",
+        "found": [
+          200,
+          404,
+          429,
+          500
+        ],
+        "other_variants": 0,
+        "unknown": 0
+      },
+      "error = true": {
+        "expr": "error = true",
+        "found": [
+          404
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "throttle = true": {
+        "expr": "throttle = true",
+        "found": [
+          429
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "fault = true": {
+        "expr": "fault = true",
+        "found": [
+          500
+        ],
+        "other_variants": 4,
+        "unknown": 0
+      },
+      "wrong value (control)": {
+        "expr": "annotation[order_id] = \"nothing-has-this\"",
+        "found": [],
+        "other_variants": 0,
+        "unknown": 0
+      }
+    }
+  }
+}

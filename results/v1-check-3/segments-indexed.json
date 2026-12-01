@@ -1,0 +1,142 @@
+[
+  {
+    "annotations": {
+      "order_id": "indexed-200",
+      "shop.order_id": "indexed-200"
+    },
+    "aws": {
+      "xray": {
+        "auto_instrumentation": false
+      }
+    },
+    "end_time": 1796143267.5356057,
+    "error": false,
+    "fault": false,
+    "http": {
+      "request": {
+        "method": "GET",
+        "url": "http://shop.test/order"
+      },
+      "response": {
+        "content_length": 0,
+        "status": 200
+      }
+    },
+    "id": "65e004f4449f90f0",
+    "metadata": {
+      "default": {
+        "otel.resource.service.name": "shop-indexed",
+        "user.id": "user-indexed-200"
+      }
+    },
+    "name": "shop-indexed",
+    "start_time": 1796143267.535594,
+    "throttle": false,
+    "trace_id": "1-224243fc-93114bbee435409f4bc7b5a9"
+  },
+  {
+    "annotations": {
+      "order_id": "indexed-404",
+      "shop.order_id": "indexed-404"
+    },
+    "aws": {
+      "xray": {
+        "auto_instrumentation": false
+      }
+    },
+    "end_time": 1796143267.5497284,
+    "error": true,
+    "fault": false,
+    "http": {
+      "request": {
+        "method": "GET",
+        "url": "http://shop.test/order"
+      },
+      "response": {
+        "content_length": 0,
+        "status": 404
+      }
+    },
+    "id": "5a175d3824ee0480",
+    "metadata": {
+      "default": {
+        "otel.resource.service.name": "shop-indexed",
+        "user.id": "user-indexed-404"
+      }
+    },
+    "name": "shop-indexed",
+    "start_time": 1796143267.5497131,
+    "throttle": false,
+    "trace_id": "1-36e2affa-b9f4fb578ebcd4291957094d"
+  },
+  {
+    "annotations": {
+      "order_id": "indexed-429",
+      "shop.order_id": "indexed-429"
+    },
+    "aws": {
+      "xray": {
+        "auto_instrumentation": false
+      }
+    },
+    "end_time": 1796143267.55337,
+    "error": true,
+    "fault": false,
+    "http": {
+      "request": {
+        "method": "GET",
+        "url": "http://shop.test/order"
+      },
+      "response": {
+        "content_length": 0,
+        "status": 429
+      }
+    },
+    "id": "424a6f8fa3e4ca34",
+    "metadata": {
+      "default": {
+        "otel.resource.service.name": "shop-indexed",
+        "user.id": "user-indexed-429"
+      }
+    },
+    "name": "shop-indexed",
+    "start_time": 1796143267.5533562,
+    "throttle": true,
+    "trace_id": "1-cf36770c-3118d7c1d8fdca7f59567417"
+  },
+  {
+    "annotations": {
+      "order_id": "indexed-500",
+      "shop.order_id": "indexed-500"
+    },
+    "aws": {
+      "xray": {
+        "auto_instrumentation": false
+      }
+    },
+    "end_time": 1796143267.5568855,
+    "error": false,
+    "fault": true,
+    "http": {
+      "request": {
+        "method": "GET",
+        "url": "http://shop.test/order"
+      },
+      "response": {
+        "content_length": 0,
+        "status": 500
+      }
+    },
+    "id": "b8f5954534430139",
+    "metadata": {
+      "default": {
+        "otel.resource.service.name": "shop-indexed",
+        "user.id": "user-indexed-500"
+      }
+    },
+    "name": "shop-indexed",
+    "start_time": 1796143267.5568602,
+    "throttle": false,
+    "trace_id": "1-4408b2aa-78b31c577a4686382e4ff40b"
+  }
+]
