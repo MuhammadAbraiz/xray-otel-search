@@ -1,7 +1,8 @@
 # X-Ray searches after moving to OpenTelemetry
 
-Sends the same orders through the X-Ray SDK and through OpenTelemetry (real Collector, `awsxray` exporter). It stores them in
-AWS Emulator, runs the same searches on each version and checks the trace IDs.
+I wanted to see which X-Ray searches stop working after a move to OpenTelemetry. I sent the same orders through the X-Ray SDK and through
+OpenTelemetry (real Collector, `awsxray` exporter) and stored them in AWS Emulator. Then I ran the same searches on each version and
+checked the trace IDs.
 
 **The searches run on AWS Emulator 1.0.826, not real X-Ray.** The code refuses any endpoint except `127.0.0.1` and any account except
 the emulator's. A small UDP receiver takes the place of the X-Ray daemon.
@@ -25,6 +26,14 @@ You need Linux arm64, Python 3.12, `jq`, AWS Emulator 1.0.826 and OpenTelemetry 
 4. `./show_segment.sh results/raw/my-run sdk default indexed enduser`
 
 `EMULATOR_ENV` is a file that sets `EMU_HOME`, `EMU_BIN`, `EMU_FILES`, `EMU_PORT`, `AWS_ENDPOINT_URL`, the Region and the emulator's
-credentials. Each run starts an empty emulator and stops it at the end. `results/` has four runs of the same code.
+credentials. `results/` has four runs of the same code.
 
-MIT licence.
+## Cost and cleanup
+
+This project never connects to real AWS, so there are no AWS charges or resources to delete. The Collector download is about 104 MB.
+Each run starts an empty emulator, then stops it and the Collector at the end. To remove the local files, delete `.venv/`, `vendor/` and
+`results/raw/`. If a run is killed, check that both programs have stopped.
+
+## Licence
+
+[MIT](LICENSE), Abraiz Bashir.
